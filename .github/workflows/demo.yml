@@ -3,6 +3,9 @@ on:
   push:
     branches:
       - main
+      
+run-name: "${{ github.workflow }} | ENV: ${{ inputs.environment }} | Actor: ${{ github.actor }} | Run: #${{ github.run_number }}"
+
 jobs:
   build:
     runs-on: ubuntu-latest
