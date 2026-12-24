@@ -1,22 +1,37 @@
 name: second workflow
+
+run-name: "${{ github.workflow }} | ENV: ${{ inputs.environment || 'test' }} | Actor: ${{ github.actor }} | Run: #${{ github.run_number }}"
+
 on:
   push:
     branches:
       - main
-      
-run-name: "${{ github.workflow }} | ENV: ${{ inputs.environment }} | Actor: ${{ github.actor }} | Run: #${{ github.run_number }}"
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: "Environment name"
+        type: choice
+        required: true
+        default: test
+        options:
+          - test
+          - staging
+          - production
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v3 
+        uses: actions/checkout@v7
+
       - name: Install Node.js
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v7
         with:
-          node-version: '18'
+          node-version: '24'
+
       - name: Install dependencies
-        run: npm install
+        run: npm install   # use "npm ci" if package-lock.json is committed
+
       - name: Run tests
         run: npm test
